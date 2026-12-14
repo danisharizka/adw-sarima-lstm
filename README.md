@@ -1,19 +1,17 @@
 # Peramalan Jumlah Kunjungan Pasien: SARIMA vs LSTM
 
 Tugas Analisis Deret Waktu (ADW), Semester 5. Membandingkan SARIMA dan LSTM pada data
-harian jumlah kunjungan pasien rumah sakit.
+harian jumlah kunjungan pasien rumah sakit (1 Januari 2023 – 12 Oktober 2026, 1.381 hari).
 
 ## Struktur
 
 ```
 .
 ├── notebooks/
-│   ├── cek_stasioneritas.ipynb # Langkah 1-2: eksplorasi & uji stasioneritas
-│   ├── acf_pacf_kandidat.ipynb # Langkah 3: ACF/PACF & kandidat model SARIMA
-│   ├── 04_split_sarima.ipynb   # Langkah 4: split train/test, estimasi & pilih SARIMA
-│   ├── 05_lstm.ipynb           # Langkah 5: LSTM
-│   ├── 06_perbandingan.ipynb   # Langkah 6: perbandingan RMSE/MAE/MAPE + uji DM
-│   └── common.py               # split, metrik, dan path bersama
+│   ├── 01_eksplorasi_stasioneritas.ipynb # statistik deskriptif, Gambar 1-3, ADF/KPSS
+│   ├── 02_sarima.ipynb                   # pencarian orde AIC, diagnostik, ramalan 56 hari, seasonal naive
+│   ├── 03_lstm.ipynb                     # LSTM 2 lapis, 5 seed, ramalan rekursif 56 hari
+│   └── 04_perbandingan.ipynb             # tabel MAE/RMSE/MASE, Gambar 4-5
 ├── requirements.txt
 └── README.md
 ```
@@ -21,14 +19,18 @@ harian jumlah kunjungan pasien rumah sakit.
 ## Cara menjalankan
 
 1. `pip install -r requirements.txt`
-2. Buat folder data lalu taruh file `jk_pasien.xlsx`.
-3. Jalankan notebook di `notebooks/` berurutan (04 → 05 → 06). Notebook 04 dan 05 menyimpan prediksi ke `data/hasil/` (ikut ter-ignore git) yang dibaca notebook 06.
+2. Buat folder `data/` lalu taruh file `jk_pasien.xlsx`.
+3. Jalankan notebook berurutan (01 → 04). Hasil dan gambar disimpan ke `data/hasil/` (ikut ter-ignore git).
+   Notebook 03 butuh sekitar 5 menit di CPU; angka LSTM bisa sedikit berbeda pada versi TensorFlow lain (dijalankan dengan 2.21.0).
 
-## Progres
+## Rancangan dan hasil
 
-- [x] 1. Eksplorasi data
-- [x] 2. Uji stasioneritas (ADF & KPSS), penentuan d dan D
-- [x] 3. ACF/PACF dan kandidat model SARIMA (7 kandidat, semua D=1, Q=1; estimasi setelah split)
-- [x] 4. Pembagian train/test kronologis 80/20 (1106/276 hari), estimasi 7 kandidat pada train, terpilih SARIMA(1,0,0)(0,1,1)[7]
-- [x] 5. LSTM (window 28, 32 unit, ensemble 5 seed, validasi = ujung train)
-- [x] 6. Perbandingan RMSE/MAE/MAPE: SARIMA 226,2 vs LSTM 233,6 (RMSE), selisih tidak signifikan (Diebold-Mariano p = 0,21)
+- Latih: 1 Jan 2023 – 17 Agu 2026 (1.325 hari). Uji: 18 Agu – 12 Okt 2026 (56 hari), diramal sekaligus dari akhir data latih.
+- SARIMA(0,0,2)(0,1,1)7 terpilih dengan AIC; residual lolos Ljung-Box lag 14 (p = 0,52).
+- LSTM: 2 × LSTM(64) + dropout 0,2, jendela 28 hari, Adam 0,001, batch 32, penghentian dini (patience 10) pada 56 hari terakhir data latih, 5 seed.
+
+| Model | MAE | RMSE | MASE |
+|---|---|---|---|
+| Seasonal naive | 249,2 | 447,1 | 1,51 |
+| SARIMA | 150,5 | 206,5 | 0,91 |
+| LSTM (rerata 5 seed) | 182,7 ± 19,3 | 232,7 ± 18,0 | 1,11 ± 0,12 |
