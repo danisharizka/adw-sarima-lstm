@@ -18,8 +18,11 @@ harian jumlah kunjungan pasien rumah sakit (1 Januari 2023 – 12 Oktober 2026, 
 
 ## Daftar Pustaka
 Indrasetianingsih, A., Fitriani, F., Rochmanto, H. B., Adawiyah, R., Utami, D. A. T., Faramaysty, L. S., & Geong, M. K. L. (2026). Perbandingan metode SARIMA dan LSTM dalam peramalan curah hujan per jam dengan karakteristik zero-inflated di Surabaya. Jurnal Riset dan Aplikasi Matematika, 10(2), 320–332. https://doi.org/10.26740/jram.v10n2.p320-332
+
 Juliana, & Husein, I. (2026). Perbandingan akurasi prediksi penjualan energi listrik rumah tangga di Kota Medan menggunakan metode SARIMA dan LSTM. JISTech (Journal of Islamic Science and Technology), 11(2), 150–157.
+
 Riza, N., Wardana, A. R., Ramadhani, F. U., Rahayu, W. I., & Maresti, F. A. (2025). Optimalisasi pengadaan tenaga medis dokter di Klinik Rahmani menggunakan metode SARIMA dan ABK-Kes. Jurnal Teknik Informatika, 17(2), 76–83.
+
 Supriyanto, H. (2022). Perbandingan metode supervised learning untuk peramalan time series pada kunjungan pasien rawat jalan. Jurnal SimanteC, 10(2), 67–76.
 
 ## Cara menjalankan
